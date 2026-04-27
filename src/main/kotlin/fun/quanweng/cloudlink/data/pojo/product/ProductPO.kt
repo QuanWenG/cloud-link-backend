@@ -5,15 +5,13 @@ import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.Table
-import lombok.AllArgsConstructor
-import lombok.NoArgsConstructor
 
 @Entity
 @Table(name = "t_product")
 data class ProductPO (
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    var id : Int = 0,
+    var id : Long = 0,
     var type : Int = 0,
     var name : String = "",
     var cpu : String = "",
