@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: cloud-link
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/cloud_link?allowPublicKeyRetrieval=true&serverTimezone=UTC&useSSL=false
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    enable-swagger-models: false
+  production: false
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+      path: /swagger-ui.html
+      operationsSorter: method
+      tagsSorter: alpha
