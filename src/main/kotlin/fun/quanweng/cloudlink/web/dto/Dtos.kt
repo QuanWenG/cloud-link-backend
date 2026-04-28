@@ -14,3 +14,13 @@ data class ContactMessageRequest(
     val email: String = "",
     val message: String = ""
 )
+
+data class OrderRequest(
+    val productId: Long = 0,
+    val billingCycle: Int = 1,
+    val quantity: Int = 1,
+    val customerName: String = "",
+    val phone: String = "",
+    val email: String = "",
+    val remark: String = ""
+)

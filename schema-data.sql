@@ -2,6 +2,7 @@ CREATE DATABASE IF NOT EXISTS cloud_link DEFAULT CHARACTER SET utf8mb4 COLLATE u
 USE cloud_link;
 
 DROP TABLE IF EXISTS t_contact_message;
+DROP TABLE IF EXISTS t_order;
 DROP TABLE IF EXISTS t_contact_info;
 DROP TABLE IF EXISTS t_news;
 DROP TABLE IF EXISTS t_product;
@@ -49,6 +50,30 @@ CREATE TABLE t_contact_message (
     email VARCHAR(120) NOT NULL,
     message VARCHAR(1000) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE t_order (
+    id CHAR(36) PRIMARY KEY,
+    product_id BIGINT NOT NULL,
+    product_name VARCHAR(100) NOT NULL,
+    cpu VARCHAR(100) NOT NULL,
+    gpu VARCHAR(100) NOT NULL DEFAULT '',
+    ram VARCHAR(100) NOT NULL,
+    ssd VARCHAR(100) NOT NULL,
+    band_width VARCHAR(100) NOT NULL,
+    data_charges VARCHAR(100) NOT NULL,
+    address VARCHAR(100) NOT NULL,
+    billing_cycle INT NOT NULL DEFAULT 1,
+    quantity INT NOT NULL DEFAULT 1,
+    customer_name VARCHAR(80) NOT NULL,
+    phone VARCHAR(80) NOT NULL,
+    email VARCHAR(120) NOT NULL,
+    remark VARCHAR(1000) NOT NULL DEFAULT '',
+    total_amount DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    status VARCHAR(50) NOT NULL DEFAULT '待确认',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_order_product_id (product_id),
+    CONSTRAINT fk_order_product FOREIGN KEY (product_id) REFERENCES t_product(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO t_product (type, name, cpu, gpu, ram, ssd, band_width, data_charges, address, feature, price) VALUES
