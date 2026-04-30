@@ -24,3 +24,22 @@ data class OrderRequest(
     val email: String = "",
     val remark: String = ""
 )
+
+data class AdminLoginRequest(
+    val username: String = "",
+    val password: String = ""
+)
+
+data class AdminLoginResponse(
+    val success: Boolean,
+    val message: String,
+    val admin: AdminSafeView? = null
+)
+
+data class AdminSafeView(
+    val id: Long,
+    val username: String,
+    val displayName: String,
+    val role: String,
+    val enabled: Boolean
+)

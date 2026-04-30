@@ -3,6 +3,7 @@ USE cloud_link;
 
 DROP TABLE IF EXISTS t_contact_message;
 DROP TABLE IF EXISTS t_order;
+DROP TABLE IF EXISTS t_admin;
 DROP TABLE IF EXISTS t_contact_info;
 DROP TABLE IF EXISTS t_news;
 DROP TABLE IF EXISTS t_product;
@@ -41,6 +42,16 @@ CREATE TABLE t_contact_info (
     address VARCHAR(500) NOT NULL DEFAULT '',
     note VARCHAR(255) NOT NULL DEFAULT '',
     sort_order INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE t_admin (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(80) NOT NULL UNIQUE,
+    password VARCHAR(120) NOT NULL,
+    display_name VARCHAR(100) NOT NULL DEFAULT '',
+    role VARCHAR(50) NOT NULL DEFAULT '管理员',
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE t_contact_message (
@@ -94,3 +105,6 @@ INSERT INTO t_contact_info (category, title, email, phone, address, note, sort_o
 ('合作', '商务合作', 'link@cloud-link.ai', '+86 13000000000', '', '适用于渠道合作、品牌联合与方案定制。', 1),
 ('技术', '技术支持', 'support@cloud-link.ai', '400-800-0000', '', '适用于部署、接口接入与故障排查。', 2),
 ('地址', '公司地址', '', '', '珠海市金湾区科技园 xx 号\n云智链创新中心 A 座 101 号', '工作时间：周一至周五 09:30 - 18:30', 3);
+
+INSERT INTO t_admin (username, password, display_name, role, enabled) VALUES
+('admin', 'admin', '系统管理员', '超级管理员', TRUE);
